@@ -11,13 +11,15 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./lesson.css">
   <script src="./source-data.js" defer></script>
+  <script src="./course-lessons.js" defer></script>
   <script src="./lesson.js" defer></script>
+  <script src="./practice.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#lesson-main">Перейти к разбору</a>
   <header class="site-header">
     <a class="brand" href="./index.html"><span class="brand-mark">P</span><span>Понятный Pascal</span></a>
-    <nav aria-label="Разделы сайта"><a href="./index.html#lab3">Работа 3</a><a href="./index.html#lab4">Работа 4</a><a href="./index.html#teacher">Для занятия</a></nav>
+    <nav aria-label="Разделы сайта"><a href="./index.html#catalog">Все работы</a><a href="./index.html#teacher">Для занятия</a></nav>
   </header>
   <main id="lesson-main">
     <section class="lesson-intro frame">
@@ -48,8 +50,24 @@
       </div>
     </section>
 
+    <section class="frame lab-practice" id="practice" hidden aria-labelledby="practice-title">
+      <div class="workbench">
+        <div class="workbench-head"><div><span class="eyebrow">Попробуй сам</span><h2 id="practice-title">Пошаговый тренажёр</h2></div><div class="preset-controls" id="run-presets" aria-label="Контрольные примеры"></div></div>
+        <div class="practice-fields"><label id="run-label" for="run-input"></label>
+          <textarea id="run-input" aria-describedby="run-hint run-error" spellcheck="false"></textarea>
+          <p id="run-hint" class="microcopy"></p>
+          <label id="mode-field">Цикл для просмотра <select id="run-mode"><option>for</option><option>while</option><option>repeat</option></select></label>
+          <p id="run-error" role="alert"></p>
+        </div>
+        <div class="run-state" aria-live="polite" aria-atomic="true">
+          <span id="run-position" class="eyebrow"></span><h3 id="run-title"></h3><p id="run-detail"></p><div id="run-cells" class="trace-cells"></div>
+        </div>
+        <div class="step-actions"><button id="run-prev" class="button button-secondary">Назад</button><button id="run-next" class="button button-primary">Следующий шаг</button><button id="run-end" class="button button-secondary">К результату</button><button id="run-reset" class="text-button">Начать заново</button></div>
+      </div>
+      <div class="question"><div><span class="eyebrow">Проверь себя</span><h3 id="run-question"></h3></div><form id="practice-quiz"><label for="quiz-input">Твой ответ</label><div class="answer-row"><input id="quiz-input" required autocomplete="off"><button id="quiz-check" class="button button-primary">Проверить</button></div><p id="quiz-feedback" class="feedback" aria-live="polite"></p></form></div>
+    </section>
     <section class="concepts frame" aria-labelledby="concepts-title"><span class="eyebrow">Словарь маленького программиста</span><h2 id="concepts-title">Команды, которые нужно узнать</h2><div id="concept-list" class="concept-list"></div></section>
-    <section class="practice-end frame"><div><span class="eyebrow">Теперь попробуй сам</span><h2>Поменяй данные и предскажи результат</h2><p>На главной странице можно менять числа или записи и смотреть, как программа доходит до ответа.</p></div><a class="button button-primary" id="practice-link">Открыть тренажёр ↗</a></section>
+    <section class="practice-end frame"><div><span class="eyebrow">Теперь попробуй сам</span><h2>Поменяй данные и предскажи результат</h2><p>Запусти тот же алгоритм со своими данными и сравни вывод со своим прогнозом.</p></div><a class="button button-primary" id="practice-link">Открыть тренажёр ↗</a></section>
   </main>
   <footer class="site-footer frame"><span>Понятный Pascal · полный разбор программ</span><a href="./index.html">Вернуться на главную</a></footer>
 </body>

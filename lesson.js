@@ -158,7 +158,9 @@ function visualFor(kind) {
 }
 
 const params = new URLSearchParams(location.search);
-const lab = params.get("lab") === "4" ? "4" : "3";
+Object.assign(LESSONS, courseLessons);
+const requested = params.get("lab");
+const lab = Object.hasOwn(LESSONS, requested) ? requested : "3";
 const lesson = LESSONS[lab];
 const source = window.PASCAL_SOURCES[lab];
 let activeStep = 0;
@@ -210,7 +212,25 @@ function renderLesson() {
   $("#lesson-step-number").textContent = "Шаг " + (activeStep + 1) + " из " + lesson.steps.length;
   $("#lesson-lines").textContent = "Строки " + step.from + "–" + step.to;
   $("#lesson-progress-fill").style.width = ((activeStep + 1) / lesson.steps.length * 100) + "%";
-  $("#lesson-visual").innerHTML = visualFor(step.visual);
+  const visual = $("#lesson-visual");
+  if (step.cells) {
+    const figure = document.createElement("div");
+    figure.className = "viz";
+    const label = document.createElement("span");
+    label.className = "viz-label";
+    label.textContent = "Разбор примера";
+    const cells = document.createElement("div");
+    cells.className = "example-strip";
+    for (const value of step.cells) {
+      const item = document.createElement("code");
+      item.textContent = value;
+      cells.append(item);
+    }
+    figure.append(label, cells);
+    visual.replaceChildren(figure);
+  } else {
+    visual.innerHTML = visualFor(step.visual);
+  }
   $("#lesson-step-title").textContent = step.title;
   $("#lesson-step-body").textContent = step.body;
   $("#lesson-step-try").textContent = "Попробуй ответить: " + step.try;
@@ -223,7 +243,7 @@ function renderLesson() {
     element.classList.toggle("selected", number === selectedLine);
   });
   $("#line-explanation").textContent = "Строка " + selectedLine + ": " +
-    (lesson.notes[selectedLine] || "Пустая строка отделяет части программы и помогает читать код.");
+    (lesson.notes[selectedLine] || (source[selectedLine - 1].trim() ? step.body : "Пустая строка отделяет части программы и помогает читать код."));
   const chosen = lines[selectedLine - 1];
   if (chosen) {
     const list = $("#source-lines");

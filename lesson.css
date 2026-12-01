@@ -86,3 +86,23 @@
 @media(max-width:1020px){.guided-grid{grid-template-columns:1fr}.source-panel{position:static}.source-lines{max-height:500px}.guided-heading{align-items:start;flex-direction:column}.guided-heading>p{max-width:650px}}
 @media(max-width:740px){.lesson-intro{padding-block:45px 55px}.back-link{margin-bottom:35px}.guided{padding-block:55px}.lesson-visual{min-height:280px;padding:18px}.concept-list{grid-template-columns:repeat(2,1fr)}.concept-item:nth-child(3n+1){border-left:1px solid var(--line);padding-left:24px}.concept-item:nth-child(2n+1){border-left:0;padding-left:0}.practice-end{align-items:start;flex-direction:column}.source-lines{font-size:11px}.source-head{padding:15px}}
 @media(max-width:480px){.intro-actions .button{width:100%}.lesson-progress{padding-inline:16px}.lesson-progress-track{margin-inline:16px}.lesson-explanation{padding-inline:18px}.lesson-panel .step-actions{padding-inline:18px}.concept-list{grid-template-columns:1fr}.concept-item,.concept-item:nth-child(3n+1),.concept-item:nth-child(2n+1){border-left:0;padding-left:0}.viz-matrix span{min-width:40px;height:42px;font-size:17px}.viz-records{gap:5px}.viz-record{padding:9px}.viz-record.active{padding:8px}.viz-record>div{font-size:11px}.source-lines{font-size:10px}}
+.lab-practice{padding-block:0 72px;scroll-margin-top:20px}
+.lab-practice h2{font-size:clamp(30px,4vw,54px);letter-spacing:-.05em;margin:8px 0 0}
+.practice-fields{max-width:720px}
+.practice-fields label{font-weight:750;display:block;margin:14px 0 8px}
+.practice-fields [hidden]{display:none}
+.practice-fields textarea{resize:vertical;display:block;width:100%;border:1px solid var(--ink);padding:12px;font:16px/1.4 Consolas,monospace;color:var(--ink);background:white}
+.practice-fields textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.practice-fields select{margin-left:8px;padding:6px}
+#run-error{color:var(--red-dark);font-weight:700}
+.run-state{margin-block:22px 16px;border-top:1px solid var(--ink);padding-top:17px}
+.run-state>p{line-height:1.55}
+.trace-cells,.example-strip{display:flex;gap:7px;flex-wrap:wrap}
+.trace-cells>div,.example-strip code{border:1px solid var(--line);background:white;padding:9px 12px;max-width:100%;overflow-wrap:anywhere}
+.trace-cells small,.trace-cells strong{display:block}
+.trace-cells small{font:12px Consolas,monospace;color:var(--muted);margin-bottom:5px}
+.trace-cells strong{font:700 16px Consolas,monospace}
+.trace-cells .marked,.example-strip code:last-child{border-color:var(--red);background:#fff1f3}
+.example-strip code{font-size:clamp(15px,2vw,20px);line-height:1.45}
+#run-presets [aria-pressed=true]{background:var(--ink);color:white}
+@media(max-width:740px){.lab-practice{padding-bottom:44px}.lab-practice .step-actions{flex-wrap:wrap}}
